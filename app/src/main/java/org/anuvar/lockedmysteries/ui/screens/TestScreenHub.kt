@@ -30,24 +30,26 @@ fun TestScreenHub(
     
     var showResetDialog by remember { mutableStateOf(false) }
     
-    // Test screen definitions
+    // Test screen definitions with hardcoded initial statuses
     val testScreens = remember {
         listOf(
-            TestScreenDef(NavigationRoutes.TIME_SYSTEM_TEST, "Time System", TestCategory.FOUNDATION, emptyList()),
-            TestScreenDef(NavigationRoutes.INPUT_SYSTEM_TEST, "Input System", TestCategory.FOUNDATION, emptyList()),
-            TestScreenDef(NavigationRoutes.REAL_WORLD_LOCATION_TEST, "Real-World Location", TestCategory.FOUNDATION, emptyList()),
-            TestScreenDef(NavigationRoutes.GAME_LOCATION_TEST, "Game Location", TestCategory.FOUNDATION, emptyList()),
+            TestScreenDef(NavigationRoutes.TIME_SYSTEM_TEST, "Time System", TestCategory.FOUNDATION, emptyList(), TestStatus.PASS),
+            TestScreenDef(NavigationRoutes.INPUT_SYSTEM_TEST, "Input System", TestCategory.FOUNDATION, emptyList(), TestStatus.UNTESTED),
+            TestScreenDef(NavigationRoutes.REAL_WORLD_LOCATION_TEST, "Real-World Location", TestCategory.FOUNDATION, emptyList(), TestStatus.UNTESTED),
+            TestScreenDef(NavigationRoutes.GAME_LOCATION_TEST, "Game Location", TestCategory.FOUNDATION, emptyList(), TestStatus.UNTESTED),
             TestScreenDef(NavigationRoutes.TIME_INPUT_INTEGRATION_TEST, "Time + Input Integration", TestCategory.INTEGRATION, 
-                listOf(NavigationRoutes.TIME_SYSTEM_TEST, NavigationRoutes.INPUT_SYSTEM_TEST)),
+                listOf(NavigationRoutes.TIME_SYSTEM_TEST, NavigationRoutes.INPUT_SYSTEM_TEST), TestStatus.UNTESTED),
         )
     }
     
     val testStatuses = remember { mutableStateMapOf<String, TestStatus>() }
     
-    // Load statuses
+    // Load statuses from tracker (will override hardcoded if available)
     LaunchedEffect(Unit) {
         testScreens.forEach { screen ->
-            testStatuses[screen.route] = statusTracker.getTestStatus(screen.route)
+            val trackedStatus = statusTracker.getTestStatus(screen.route)
+            // Use tracked status if available, otherwise use hardcoded default
+            testStatuses[screen.route] = if (trackedStatus != TestStatus.UNTESTED) trackedStatus else screen.defaultStatus
         }
     }
     
@@ -149,7 +151,8 @@ data class TestScreenDef(
     val route: String,
     val name: String,
     val category: TestCategory,
-    val dependencies: List<String>
+    val dependencies: List<String>,
+    val defaultStatus: TestStatus = TestStatus.UNTESTED
 )
 
 /**

@@ -125,7 +125,7 @@ data class TestScreenInfo(
 **Key Features:**
 - Real-time clock
 - Subjective time (affected by speed multipliers)
-- Speed multipliers: 1x, 20x, 60x, 1.2Kx, 3.6Kx, 72Kx, 216Kx, 432Kx, 8.6Mx, 25.9Mx
+- Speed multipliers: 1x, 20x, 60x, 1.2Kx, 3.6Kx, 72Kx, 216Kx (base 60 pattern)
 - Time cycles: DAWN, MORNING, NOON, AFTERNOON, DUSK, NIGHT
 - Lunisolar calendar tracking (365 days = 1 year)
 

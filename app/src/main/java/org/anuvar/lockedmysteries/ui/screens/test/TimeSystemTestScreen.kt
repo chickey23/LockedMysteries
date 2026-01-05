@@ -22,19 +22,7 @@ fun TimeSystemTestScreen(
     viewModel: TimeViewModel = viewModel(),
     onBack: () -> Unit
 ) {
-    val context = LocalContext.current
-    val statusTracker = remember { TestStatusTracker(context) }
-    val coroutineScope = rememberCoroutineScope()
-    
-    // Mark as PASS when screen is displayed (tested)
-    LaunchedEffect(Unit) {
-        coroutineScope.launch {
-            statusTracker.updateTestStatus(
-                route = "time_system_test",
-                status = TestStatus.PASS
-            )
-        }
-    }
+    // Status is hardcoded in TestScreenHub and updated when test passes
     val timeState by viewModel.timeState.collectAsState()
     
     // Update frame every 100ms
@@ -120,8 +108,8 @@ fun TimeSystemTestScreen(
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     
-                    // Speed multiplier buttons
-                    TimeConstants.SPEED_OPTIONS.chunked(5).forEach { rowOptions ->
+                    // Speed multiplier buttons (base 60 pattern)
+                    TimeConstants.SPEED_OPTIONS.chunked(4).forEach { rowOptions ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)

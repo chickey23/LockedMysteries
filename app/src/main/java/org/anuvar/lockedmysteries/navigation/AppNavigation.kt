@@ -6,6 +6,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import org.anuvar.lockedmysteries.ui.screens.TestScreenHub
 import org.anuvar.lockedmysteries.ui.screens.test.TimeSystemTestScreen
+import org.anuvar.lockedmysteries.ui.screens.test.InputSystemTestScreen
 
 /**
  * Main app navigation
@@ -50,14 +51,8 @@ fun AppNavigation(
         }
         
         composable(NavigationRoutes.INPUT_SYSTEM_TEST) {
-            // TODO: Implement Input System Test Screen
-            TestScreenHub(
-                onNavigate = { route ->
-                    navController.navigate(route)
-                },
-                onLaunchPlayMode = {
-                    navController.navigate(NavigationRoutes.PLAY_MODE)
-                }
+            InputSystemTestScreen(
+                onBack = { navController.popBackStack() }
             )
         }
         
